@@ -1,0 +1,21 @@
+name: Synthetic GitHub baseline
+on:
+  push:
+    paths: [".github/workflows/baseline.yml"]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  synthetic-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Check isolated synthetic workload
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -s)" = Linux
+          printf "synthetic-only\n" > sample.txt
+          printf "synthetic-only\n" | cmp - sample.txt
+          sha256sum sample.txt
+          rm sample.txt
+          echo "GitHub-hosted baseline passed; PruneFox runner not yet qualified"
